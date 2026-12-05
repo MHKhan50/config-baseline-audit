@@ -1,0 +1,36 @@
+{
+ "sshd": "OpenSSH_10.5p1, LibreSSL 3.3.6",
+ "configs": 300,
+ "rules": 12,
+ "methods": {
+  "this tool": {
+   "checks": 3600,
+   "wrong": 0,
+   "false_pass": 0,
+   "false_fail": 0,
+   "configs_with_any_error": 0,
+   "per_rule_errors": {}
+  },
+  "grep-style": {
+   "checks": 3600,
+   "wrong": 632,
+   "false_pass": 316,
+   "false_fail": 316,
+   "configs_with_any_error": 261,
+   "per_rule_errors": {
+    "SSH-08": 51,
+    "SSH-12": 71,
+    "SSH-01": 61,
+    "SSH-03": 50,
+    "SSH-04": 51,
+    "SSH-02": 74,
+    "SSH-10": 48,
+    "SSH-09": 36,
+    "SSH-05": 51,
+    "SSH-06": 42,
+    "SSH-07": 60,
+    "SSH-11": 37
+   }
+  }
+ }
+}
