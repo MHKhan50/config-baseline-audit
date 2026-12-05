@@ -79,5 +79,6 @@ def parse_sshd_T(text: str) -> Dict[str, str]:
     for line in text.splitlines():
         parts = line.strip().split(None, 1)
         if parts:
-            out[ALIASES.get(parts[0], parts[0])] = parts[1].split()[0].lower() if len(parts) > 1 else ""
+            key = parts[0].lower()
+            out[ALIASES.get(key, key)] = parts[1].split()[0].lower() if len(parts) > 1 else ""
     return out
