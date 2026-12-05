@@ -48,7 +48,26 @@ PYTHONPATH=src python3 -m cfgaudit.cli agreement --n 300 --out results     # nee
 ```
 
 ## Results
-To be filled after the run (`results/agreement.md`).
+The ground truth is `sshd -T` from OpenSSH 10.5p1 (macOS): 300 generated configs × 12 rules = 3,600 verdicts.
+
+| Reader | wrong verdicts | of which false pass | configs with any wrong verdict |
+|---|---|---|---|
+| **this tool** | **0 of 3,600 (0.0%)** | 0 | **0 of 300** |
+| grep-style script | 632 of 3,600 (17.6%) | 316 | 261 of 300 (87%) |
+
+What this shows:
+1. **Reading the file the way sshd does gives exactly sshd's answer** on all 3,600 verdicts.
+2. **A grep-style check is wrong for 87% of these configs,** and half of its errors are **false passes**: it reports
+   a server as hardened when it is not. The causes are the ones sshd's manual documents:
+   - the first value wins, not the last;
+   - `Match` blocks are not global (for example, a `MaxAuthTries 3` that applies only to one user);
+   - `Include`d drop-ins are read first and can switch password logins back on.
+3. **Parsing `sshd -T` needs care too.** OpenSSH 10.5 prints keywords in mixed case (`PermitRootLogin`), where
+   earlier versions printed lower case. The first run of this experiment read nothing for that reason. The parser now
+   ignores case.
+
+The 87% applies to this corpus, in which half the configs use drop-ins and half use `Match` blocks. It shows how often
+the pitfalls bite when those patterns are present, not how common they are on real servers.
 
 ## Limitations
 - The checks cover global settings only, not per-`Match` settings.
