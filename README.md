@@ -1,5 +1,7 @@
 # Config Baseline Audit
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25128631.svg)](https://doi.org/10.5281/zenodo.25128631)
+
 **Hardening scripts often check an OpenSSH server by grepping `sshd_config`. Does that give the same answer as the
 server itself?**
 
