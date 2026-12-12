@@ -57,6 +57,8 @@ The ground truth is `sshd -T` from OpenSSH 10.5p1 (macOS): 300 generated configs
 | **this tool** | **0 of 3,600 (0.0%)** | 0 | **0 of 300** |
 | grep-style script | 632 of 3,600 (17.6%) | 316 | 261 of 300 (87%) |
 
+![Wrong verdicts, this tool against a grep-style check](figures/wrong_verdicts.png)
+
 What this shows:
 1. **Reading the file the way sshd does gives exactly sshd's answer** on all 3,600 verdicts.
 2. **A grep-style check is wrong for 87% of these configs,** and half of its errors are **false passes**: it reports
